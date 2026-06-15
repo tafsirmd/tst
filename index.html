@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<title>TST Pharma</title>
+
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- Remix Icon -->
+<link href="https://cdn.jsdelivr.net/npm/remixicon/fonts/remixicon.css" rel="stylesheet">
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Pacifico&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Inter',sans-serif;
+    background:#f8fff2;
+    color:#333;
+}
+
+.heading-font{
+    font-family:'Playfair Display',serif;
+}
+
+.brand-font{
+    font-family:'Pacifico',cursive;
+}
+
+.hero-bg{
+    background:
+    linear-gradient(rgba(0,0,0,0.65),rgba(0,0,0,0.65)),
+    url('assets/images/hero-bg.png');
+    background-size:cover;
+    background-position:center;
+}
+
+.glass{
+    backdrop-filter:blur(12px);
+    background:rgba(255,255,255,0.08);
+}
+
+.fade-section{
+    opacity:0;
+    transform:translateY(40px);
+    transition:all 1s ease;
+}
+
+.fade-section.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+.product-card:hover{
+    transform:translateY(-10px);
+}
+
+.product-card img{
+    transition:0.5s ease;
+}
+
+.product-card:hover img{
+    transform:scale(1.05);
+}
+
+.story-image:hover img{
+    transform:scale(1.05);
+}
+
+.story-image img{
+    transition:0.5s ease;
+}
+
+.nav-link{
+    position:relative;
+    padding-bottom:6px;
+    transition:0.3s;
+}
+
+.nav-link::after{
+    content:'';
+    position:absolute;
+    left:0;
+    bottom:0;
+    width:0;
+    height:2px;
+    background:#157fda;
+    transition:0.4s ease;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after{
+    width:100%;
+}
+
+.nav-link.active{
+    color:#157fda;
+    font-weight:600;
+}
+
+.modal{
+    display:none;
+}
+
+.modal.active{
+    display:flex;
+}
+.hero-logo{
+    width:180px;
+    max-width:60%;
+    margin:0 auto 30px;
+    animation:floatLogo 4s ease-in-out infinite;
+}
+
+@keyframes floatLogo{
+    0%{
+        transform:translateY(0px) scale(1);
+    }
+    50%{
+        transform:translateY(-15px) scale(1.05);
+    }
+    100%{
+        transform:translateY(0px) scale(1);
+    }
+}
+
+.hero-logo:hover{
+    animation-play-state:paused;
+    transform:scale(1.1);
+}
+</style>
+
+</head>
+<body>
+
+<!-- NAVBAR -->
+<!-- NAVBAR -->
+<nav class="fixed top-0 left-0 w-full z-50 bg-white shadow-md">
+
+<div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+
+    <!-- LOGO -->
+    <div class="flex items-center gap-3">
+        <img src="assets/images/tst-logo.jpg" class="h-14 object-contain" alt="">
+    </div>
+
+    <!-- DESKTOP MENU -->
+    <div class="hidden md:flex items-center gap-8 font-medium">
+
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#products" class="nav-link">Products</a>
+        <a href="#mission" class="nav-link">Our Mission</a>
+        <a href="#contact" class="nav-link">Contact</a>
+
+    </div>
+
+    <!-- MOBILE BUTTON -->
+    <button id="menuBtn"
+            class="md:hidden text-3xl text-[#157fda]">
+        <i class="ri-menu-3-line"></i>
+    </button>
+
+</div>
+
+<!-- MOBILE MENU -->
+<div id="mobileMenu"
+     class="hidden md:hidden bg-white border-t">
+
+    <div class="flex flex-col p-6 gap-5 font-medium">
+
+        <a href="#home" class="nav-link active mobile-link">Home</a>
+        <a href="#about" class="nav-link mobile-link">About</a>
+        <a href="#products" class="nav-link mobile-link">Products</a>
+        <a href="#mission" class="nav-link mobile-link">Our Mission</a>
+        <a href="#contact" class="nav-link mobile-link">Contact</a>
+
+    </div>
+
+</div>
+
+</nav>
+
+<!-- HERO -->
+<section id="home" class="hero-bg min-h-screen flex items-center justify-center text-white pt-24">
+
+<div class="text-center px-6 max-w-4xl">
+
+	<!-- Animated Logo -->
+    <div class="mb-6">
+        <img src="assets/images/tst-logo-hero.png"
+             alt="TST Pharma Logo"
+             class="hero-logo">
+    </div>
+	
+    <h1 class="heading-font text-5xl md:text-7xl font-bold leading-tight">
+
+        <span class="text-[#157fda] text-7xl md:text-8xl">T</span>oughness,
+        <span class="text-[#9ada0a] text-7xl md:text-8xl">S</span>trength &
+        <span class="text-[#157fda] text-7xl md:text-8xl">T</span>enacity
+
+    </h1>
+
+    <p class="mt-6 text-lg md:text-2xl text-gray-200 leading-relaxed">
+        Innovating today for a healthier tomorrow.
+    </p>
+
+    <a href="#products"
+       class="inline-block mt-10 bg-yellow-400 hover:scale-105 transition px-8 py-4 rounded-full text-black font-semibold shadow-lg">
+        Explore Products
+    </a>
+
+</div>
+
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="py-24 fade-section">
+
+<div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-14 items-center">
+
+    <div>
+
+        <h2 class="heading-font text-5xl font-bold mb-8 text-[#157fda]">
+            Our Story
+        </h2>
+
+        <p class="text-lg leading-8 text-gray-700 mb-6">
+            TST Pharmaceutical Private Limited was incepted in 2020.
+            TST successfully develop market innovative products that improve,
+            enhance and extend human life; and we pride ourselves on delivering
+            total quality products at an affordable price.
+        </p>
+
+        <p class="text-lg leading-8 text-gray-700">
+            TST Pharmaceutical Private Limited is a well recognized,
+            integrated pharmaceutical company with core competencies in the
+            development and manufacture of highly effective pharmaceuticals
+            or medicines that are used in the treatment of various ailments
+            and diseases. Highly effective, these medicines are recommended
+            by various doctors.
+        </p>
+
+
+    </div>
+
+    <div class="story-image overflow-hidden rounded-3xl shadow-2xl">
+
+        <img src="assets/images/our-story.png"
+             class="w-full h-full object-cover"
+             alt="">
+
+    </div>
+
+</div>
+
+</section>
+
+<!-- PRODUCTS -->
+<section id="products" class="py-24 bg-[#f4ffe9] fade-section">
+
+<div class="max-w-7xl mx-auto px-6">
+
+    <div class="text-center mb-16">
+
+        <h2 class="heading-font text-5xl font-bold text-[#157fda] mb-4">
+            Our Products
+        </h2>
+
+        <p class="text-gray-600 max-w-2xl mx-auto">
+            Innovative and trusted pharmaceutical products designed for better health and wellness.
+        </p>
+
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+
+        <!-- PRODUCT CARD -->
+        <div class="product-card bg-white rounded-3xl overflow-hidden shadow-lg transition duration-500 cursor-pointer"
+             onclick="openModal('assets/images/goldvit-syrup.jpg')">
+
+            <div class="overflow-hidden">
+                <img src="assets/images/goldvit-syrup.jpg"
+                     class="w-full aspect-square object-cover">
+            </div>
+
+            <div class="p-6">
+
+                <h3 class="text-2xl font-bold mb-3 text-[#157fda]">
+                    Goldvit Syrup
+                </h3>
+
+               
+
+            </div>
+
+        </div>
+	
+	
+	
+	
+	<div class="product-card bg-white rounded-3xl overflow-hidden shadow-lg transition duration-500 cursor-pointer"
+             onclick="openModal('assets/images/goldvit-tablet.jpg')">
+
+            <div class="overflow-hidden">
+                <img src="assets/images/goldvit-tablet.jpg"
+                     class="w-full aspect-square object-cover">
+            </div>
+
+            <div class="p-6">
+
+                <h3 class="text-2xl font-bold mb-3 text-[#157fda]">
+                    Goldvit Tablet
+                </h3>
+
+               
+
+            </div>
+
+        </div>
+		
+		
+		<div class="product-card bg-white rounded-3xl overflow-hidden shadow-lg transition duration-500 cursor-pointer"
+             onclick="openModal('assets/images/Goldvit-drop.jpg')">
+
+            <div class="overflow-hidden">
+                <img src="assets/images/Goldvit-drop.jpg"
+                     class="w-full aspect-square object-cover">
+            </div>
+
+            <div class="p-6">
+
+                <h3 class="text-2xl font-bold mb-3 text-[#157fda]">
+                    Goldvit Drop
+                </h3>
+
+               
+
+            </div>
+
+        </div>
+		
+		<div class="product-card bg-white rounded-3xl overflow-hidden shadow-lg transition duration-500 cursor-pointer"
+             onclick="openModal('assets/images/Fenitryl-D.jpg')">
+
+            <div class="overflow-hidden">
+                <img src="assets/images/Fenitryl-D.jpg"
+                     class="w-full aspect-square object-cover">
+            </div>
+
+            <div class="p-6">
+
+                <h3 class="text-2xl font-bold mb-3 text-[#157fda]">
+                    Fenitryl-Dx Syrup
+                </h3>
+
+               
+
+            </div>
+
+        </div>
+		
+		
+		<div class="product-card bg-white rounded-3xl overflow-hidden shadow-lg transition duration-500 cursor-pointer"
+             onclick="openModal('assets/images/Flikpan-DSR.jpg')">
+
+            <div class="overflow-hidden">
+                <img src="assets/images/Flikpan-DSR.jpg"
+                     class="w-full aspect-square object-cover">
+            </div>
+
+            <div class="p-6">
+
+                <h3 class="text-2xl font-bold mb-3 text-[#157fda]">
+                    Flikpan DSR Capsules
+                </h3>
+
+               
+
+            </div>
+
+        </div>
+		<div class="product-card bg-white rounded-3xl overflow-hidden shadow-lg transition duration-500 cursor-pointer"
+             onclick="openModal('assets/images/Firstmol-AP.jpg')">
+
+            <div class="overflow-hidden">
+                <img src="assets/images/Firstmol-AP.jpg"
+                     class="w-full aspect-square object-cover">
+            </div>
+
+            <div class="p-6">
+
+                <h3 class="text-2xl font-bold mb-3 text-[#157fda]">
+                    Firstmol-AP Tablets
+                </h3>
+
+               
+
+            </div>
+
+        </div>
+		<div class="product-card bg-white rounded-3xl overflow-hidden shadow-lg transition duration-500 cursor-pointer"
+             onclick="openModal('assets/images/HTCL.jpg')">
+
+            <div class="overflow-hidden">
+                <img src="assets/images/HTCL.jpg"
+                     class="w-full aspect-square object-cover">
+            </div>
+
+            <div class="p-6">
+
+                <h3 class="text-2xl font-bold mb-3 text-[#157fda]">
+                    TST CLAUSI Susp.
+                </h3>
+
+               
+
+            </div>
+
+        </div>
+        <!-- Repeat Cards -->
+
+        <!-- ADD OTHER PRODUCTS SAME WAY -->
+
+    </div>
+
+</div>
+
+</section>
+
+<!-- MISSION -->
+<section id="mission" class="py-24 fade-section">
+
+<div class="max-w-7xl mx-auto px-6">
+
+    <div class="text-center mb-16">
+
+        <h2 class="heading-font text-5xl font-bold text-[#157fda]">
+            Our Mission
+        </h2>
+
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-10">
+
+        <!-- VISION -->
+        <div class="bg-white rounded-3xl shadow-xl p-10 hover:-translate-y-3 transition duration-500">
+
+            <div class="text-5xl text-[#157fda] mb-6">
+                <i class="ri-eye-fill"></i>
+            </div>
+
+            <h3 class="text-3xl font-bold mb-4">
+                VISION
+            </h3>
+
+            <p class="text-gray-600 leading-8">
+                TST Pharma will be one of the most trusted,
+                admired and successful pharmaceutical companies
+                in the region with a focus on strengthening research
+                and development capabilities.
+            </p>
+
+        </div>
+
+        <!-- MISSION -->
+        <div class="bg-white rounded-3xl shadow-xl p-10 hover:-translate-y-3 transition duration-500">
+
+            <div class="text-5xl text-[#9ada0a] mb-6">
+                <i class="ri-rocket-fill"></i>
+            </div>
+
+            <h3 class="text-3xl font-bold mb-4">
+                MISSION
+            </h3>
+
+            <p class="text-gray-600 leading-8">
+                TST Pharma are committed to enhancing human health
+                and well being by providing contemporary and affordable medicines.
+            </p>
+
+        </div>
+
+        <!-- QUALITY -->
+        <div class="bg-white rounded-3xl shadow-xl p-10 hover:-translate-y-3 transition duration-500">
+
+            <div class="text-5xl text-yellow-500 mb-6">
+                <i class="ri-award-fill"></i>
+            </div>
+
+            <h3 class="text-3xl font-bold mb-4">
+                QUALITY
+            </h3>
+
+            <p class="text-gray-600 leading-8">
+                TST Pharma adopt industry best practices in all operations
+                to ensure highest quality standards of products.
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="py-24 bg-[#157fda] text-white fade-section">
+
+<div class="max-w-5xl mx-auto px-6 text-center">
+
+    <h2 class="heading-font text-5xl font-bold mb-14">
+        Contact Us
+    </h2>
+
+    <div class="grid md:grid-cols-3 gap-10">
+
+        <div class="glass rounded-3xl p-8">
+
+            <div class="text-5xl mb-4">
+                <i class="ri-map-pin-2-fill"></i>
+            </div>
+
+            <p class="leading-7">
+                A/103, Mangal Appartment, Virar West<br>
+                Mumbai Thane Maharashtra 401303
+            </p>
+
+        </div>
+
+        <div class="glass rounded-3xl p-8">
+
+            <div class="text-5xl mb-4">
+                <i class="ri-mail-fill"></i>
+            </div>
+
+            <p>
+                contact@tstpharmaceutical.com
+            </p>
+
+        </div>
+
+        <div class="glass rounded-3xl p-8">
+
+            <div class="text-5xl mb-4">
+                <i class="ri-phone-fill"></i>
+            </div>
+
+            <p>
+                (+91) 906 906 6866
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-black text-white py-10">
+
+<div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-6">
+
+   
+
+    <p class="text-gray-400 text-center">
+        © 2026 TST PHARMACEUTICAL. All Rights Reserved.
+    </p>
+
+</div>
+
+</footer>
+
+<!-- IMAGE MODAL -->
+<div id="imageModal"
+     class="modal fixed inset-0 bg-black/90 z-50 items-center justify-center p-6">
+
+    <button onclick="closeModal()"
+            class="absolute top-6 right-6 text-white text-5xl">
+        &times;
+    </button>
+
+    <img id="modalImage"
+         class="max-w-full max-h-full rounded-2xl shadow-2xl">
+
+</div>
+
+<script>
+
+const sections = document.querySelectorAll('.fade-section');
+
+const observer = new IntersectionObserver(entries => {
+
+    entries.forEach(entry => {
+
+        if(entry.isIntersecting){
+            entry.target.classList.add('show');
+        }
+
+    });
+
+},{threshold:0.2});
+
+sections.forEach(section => {
+    observer.observe(section);
+});
+
+function openModal(src){
+
+    document.getElementById('modalImage').src = src;
+    document.getElementById('imageModal').classList.add('active');
+
+}
+
+function closeModal(){
+
+    document.getElementById('imageModal').classList.remove('active');
+
+}
+const navLinks = document.querySelectorAll('.nav-link');
+const allSections = document.querySelectorAll('section');
+
+window.addEventListener('scroll', () => {
+
+    let current = '';
+
+    allSections.forEach(section => {
+
+        const sectionTop = section.offsetTop - 120;
+        const sectionHeight = section.clientHeight;
+
+        if(scrollY >= sectionTop){
+            current = section.getAttribute('id');
+        }
+
+    });
+
+    navLinks.forEach(link => {
+
+        link.classList.remove('active');
+
+        if(link.getAttribute('href') === `#${current}`){
+            link.classList.add('active');
+        }
+
+    });
+
+});
+
+const menuBtn = document.getElementById('menuBtn');
+const mobileMenu = document.getElementById('mobileMenu');
+const mobileLinks = document.querySelectorAll('.mobile-link');
+
+menuBtn.addEventListener('click', () => {
+
+    mobileMenu.classList.toggle('hidden');
+
+    if(mobileMenu.classList.contains('hidden')){
+        menuBtn.innerHTML = '<i class="ri-menu-3-line"></i>';
+    }else{
+        menuBtn.innerHTML = '<i class="ri-close-line"></i>';
+    }
+
+});
+
+mobileLinks.forEach(link => {
+
+    link.addEventListener('click', () => {
+
+        mobileMenu.classList.add('hidden');
+        menuBtn.innerHTML = '<i class="ri-menu-3-line"></i>';
+
+    });
+
+});
+</script>
+
+</body>
+</html>	
